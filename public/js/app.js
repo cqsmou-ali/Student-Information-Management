@@ -24,4 +24,11 @@
   document.querySelectorAll('[data-print]').forEach(function (b) {
     b.addEventListener('click', function () { window.print(); });
   });
+
+  // Revalidate a student page if a browser restores it from its back/forward cache.
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && document.body.classList.contains('student-portal')) {
+      window.location.reload();
+    }
+  });
 })();
