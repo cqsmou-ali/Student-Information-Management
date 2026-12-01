@@ -5,11 +5,15 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Staff\AcademicController;
 use App\Http\Controllers\Staff\ReportController;
 use App\Http\Controllers\Staff\StudentController;
+use App\Http\Controllers\Student\StudentPortalController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
 
-Route::middleware(['auth', 'account.active', 'password.changed'])->group(function () {
+// Student-branded entry point; credentials still use the existing shared login POST.
+Route::middleware('guest')->get('/student/login', fn () => view('auth.login', ['studentPortal' => true]))->name('student.login');
+
+Route::middleware(['auth', 'account.active', 'password.changed', 'student.private'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'home'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
@@ -32,7 +36,11 @@ Route::middleware(['auth', 'account.active', 'password.changed'])->group(functio
     });
 
     Route::middleware('role:student')->prefix('student')->name('student.')->group(function () {
-        Route::get('/', [DashboardController::class, 'show'])->name('dashboard');
+        Route::get('/', [StudentPortalController::class, 'dashboard'])->name('dashboard');
+        Route::get('profile', [StudentPortalController::class, 'profile'])->name('profile');
+        Route::get('profile/edit', [StudentPortalController::class, 'editProfile'])->name('profile.edit');
+        Route::put('profile', [StudentPortalController::class, 'updateProfile'])->name('profile.update');
+        Route::get('academics', [StudentPortalController::class, 'academics'])->name('academics');
     });
 });
 

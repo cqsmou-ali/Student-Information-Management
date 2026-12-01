@@ -182,3 +182,25 @@ table.data tr.subtotal td { font-weight: 600; background: #f6f8f6; }
   .sheet-foot .muted { font-size: .75rem; }
   .card { break-inside: avoid; }
 }
+
+/* ---- Student-only branding and private portal behavior ---- */
+.student-logo { display: block; object-fit: contain; flex: none; }
+.sidebar-logo { width: 48px; height: 48px; }
+.student-topbar-title { display: flex; align-items: center; gap: .75rem; }
+.header-logo { width: 54px; height: 50px; }
+.student-topbar-title small { font-size: .78rem; }
+.student-topbar-title strong { font-size: 1rem; }
+.student-portal .topbar { position: sticky; top: 0; z-index: 5; }
+.student-portal .tiles { gap: 1.25rem; margin-bottom: 1.5rem; }
+.student-portal .tile { margin-bottom: 0; }
+.student-auth-brand { justify-content: space-between; }
+.student-auth-logo .student-logo { width: 112px; height: 104px; }
+.student-brand-copy h2 { color: var(--gold); font-size: 2rem; margin: 0 0 .6rem; }
+.student-brand-copy h1 { color: var(--white); font-size: 2.6rem; line-height: 1.12; margin: 0 0 1rem; }
+.student-brand-copy p { margin: 0; max-width: 440px; font-size: 1.1rem; opacity: .92; }
+@media (max-width: 800px) {
+  .student-topbar-title { gap: .5rem; }
+  .header-logo { width: 42px; height: 40px; }
+  .student-brand-copy h2 { font-size: 1.6rem; }
+  .student-brand-copy h1 { font-size: 2.1rem; }
+}

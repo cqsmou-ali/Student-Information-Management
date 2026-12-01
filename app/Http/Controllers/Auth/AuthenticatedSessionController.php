@@ -27,11 +27,12 @@ class AuthenticatedSessionController extends Controller
 
     public function destroy(Request $request): RedirectResponse
     {
+        $student = $request->user()?->role === 'student';
         ActivityLog::record('logout', 'Logged out');
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('status', 'You have been logged out.');
+        return redirect()->route($student ? 'student.login' : 'login')->with('status', 'You have been logged out.');
     }
 }
