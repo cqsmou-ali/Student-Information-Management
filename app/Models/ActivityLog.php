@@ -10,7 +10,37 @@ class ActivityLog extends Model
 {
     public $timestamps = false;
 
+<<<<<<< Updated upstream
     protected $fillable = ['user_id', 'role', 'action', 'details', 'ip_address'];
+=======
+    protected $fillable = ['user_id', 'role', 'action', 'details', 'ip_address', 'subject_type', 'subject_id', 'field_changes'];
+
+    protected function casts(): array
+    {
+        return ['field_changes' => 'array', 'created_at' => 'datetime'];
+    }
+
+    /**
+     * The log is append-only: an entry can be written, never edited or deleted through the app.
+     * Returning false from these events cancels the save / delete.
+     */
+    protected static function booted(): void
+    {
+        static::updating(fn () => false);
+        static::deleting(fn () => false);
+    }
+
+    /** The record this entry is about (for example a Student). */
+    public function subject()
+    {
+        return $this->morphTo();
+    }
+>>>>>>> Stashed changes
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     /**
      * Write an audit entry. Logging must never break the page,

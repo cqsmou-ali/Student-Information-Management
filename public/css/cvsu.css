@@ -130,6 +130,8 @@ body.public .auth-shell { min-height: 100vh; display: flex; flex-wrap: wrap; }
 .field select, .field input[type=date], .field input[type=tel] {
   width: 100%; height: 50px; padding: 0 1rem; border: 1px solid #b9c7bd; border-radius: var(--radius); font: inherit; background: var(--white); }
 .field select:focus, .field input[type=date]:focus, .field input[type=tel]:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--green); }
+.field textarea { width: 100%; padding: .75rem 1rem; border: 1px solid #b9c7bd; border-radius: var(--radius); font: inherit; background: var(--white); resize: vertical; }
+.field textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--green); }
 .field.has-error select, .field.has-error input { border-color: var(--danger); }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 1.25rem; }
 .card.wide { max-width: 920px; }
@@ -143,7 +145,49 @@ body.public .auth-shell { min-height: 100vh; display: flex; flex-wrap: wrap; }
 .filter-bar .field.grow { flex: 2 1 240px; }
 .filter-bar .field input, .filter-bar .field select { height: 44px; }
 .table-wrap { overflow-x: auto; }
+.card > .table-wrap { max-width: 100%; }
 table.data { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.data.student-accounts-table { table-layout: fixed; min-width: 900px; }
+.student-accounts-table .student-col-name { width: 22%; }
+.student-accounts-table .student-col-number { width: 17%; }
+.student-accounts-table .student-col-email { width: 21%; }
+.student-accounts-table .student-col-course { width: 16%; }
+.student-accounts-table .student-col-status { width: 15%; }
+.student-accounts-table .student-col-actions { width: 9%; }
+.student-accounts-table th, .student-accounts-table td { padding: .7rem .8rem; }
+.student-accounts-table th { overflow: visible; }
+.student-accounts-table th:nth-child(2), .student-accounts-table th:nth-child(3) { letter-spacing: .02em; }
+.student-accounts-table tbody td:nth-child(1), .student-accounts-table tbody td:nth-child(3) { overflow-wrap: anywhere; }
+.student-accounts-table tbody td:nth-child(2), .student-accounts-table tbody td:nth-child(4) { white-space: nowrap; }
+table.data.user-roles-table { table-layout: fixed; min-width: 900px; }
+.user-roles-table .user-roles-col-user { width: 22%; }
+.user-roles-table .user-roles-col-username { width: 15%; }
+.user-roles-table .user-roles-col-email { width: 21%; }
+.user-roles-table .user-roles-col-role { width: 17%; }
+.user-roles-table .user-roles-col-status { width: 14%; }
+.user-roles-table .user-roles-col-action { width: 11%; }
+.user-roles-table th, .user-roles-table td { padding: .55rem .7rem; vertical-align: middle; }
+.user-roles-table th:nth-child(5), .user-roles-table td:nth-child(5) { padding-right: 1rem; }
+.user-roles-table th:nth-child(6), .user-roles-table td:nth-child(6) { padding-left: 1rem; }
+.user-roles-table tbody td:nth-child(1), .user-roles-table tbody td:nth-child(3) { overflow-wrap: anywhere; }
+.user-roles-table tbody td:nth-child(2) { overflow-wrap: anywhere; }
+.user-roles-table tbody td:nth-child(4), .user-roles-table tbody td:nth-child(5) { white-space: nowrap; }
+.user-roles-table tbody td:nth-child(6) a { display: inline-block; max-width: 100%; white-space: normal; text-wrap: balance; overflow-wrap: normal; }
+.user-roles-table .badge { vertical-align: middle; }
+table.data.activity-logs-table { table-layout: fixed; min-width: 1120px; }
+.activity-logs-table .activity-logs-col-date { width: 15%; }
+.activity-logs-table .activity-logs-col-user { width: 13%; }
+.activity-logs-table .activity-logs-col-role { width: 10%; }
+.activity-logs-table .activity-logs-col-activity { width: 13%; }
+.activity-logs-table .activity-logs-col-affected { width: 17%; }
+.activity-logs-table .activity-logs-col-description { width: 27%; }
+.activity-logs-table .activity-logs-col-details { width: 5%; }
+.activity-logs-table th, .activity-logs-table td { padding: .65rem .8rem; }
+.activity-logs-table tbody td { vertical-align: middle; }
+.activity-logs-table tbody td:nth-child(1), .activity-logs-table tbody td:nth-child(2), .activity-logs-table tbody td:nth-child(4), .activity-logs-table tbody td:nth-child(5), .activity-logs-table tbody td:nth-child(6) { overflow-wrap: anywhere; }
+.activity-logs-table tbody td:nth-child(1) { white-space: nowrap; }
+.activity-logs-table tbody td:nth-child(5) small { display: inline-block; margin-top: .15rem; color: var(--muted); font-size: .78rem; }
+.activity-logs-table tbody td:nth-child(7) { white-space: nowrap; text-align: center; }
 table.data th { text-align: left; padding: .7rem .8rem; background: var(--green-soft); color: var(--green-dark); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
 table.data td { padding: .75rem .8rem; border-top: 1px solid var(--line); vertical-align: top; }
 table.data tbody tr:hover { background: #fafcfa; }
@@ -159,6 +203,20 @@ dl.details dd { margin: .2rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
 .tile .big.num { font-family: var(--serif); font-size: 2.4rem; color: var(--green); }
 code.temp { font-size: 1.25rem; font-weight: 700; letter-spacing: .05em; background: var(--white); border: 1px dashed var(--gold-ink); border-radius: 6px; padding: .15rem .6rem; user-select: all; }
 .summary-line { margin: 0 0 1rem; color: var(--muted); }
+.selected-filters { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+.report-heading { text-align: center; margin-bottom: 1rem; }
+.report-heading h2 { margin-bottom: .2rem; }
+.report-heading p { margin: 0; }
+.grade-summary { margin: .4rem 0 0; padding-left: 1.1rem; min-width: 220px; }
+.grade-summary li { margin: .2rem 0; }
+.account-actions { white-space: nowrap; }
+.account-actions a { margin-right: .65rem; font-weight: 600; }
+.page-actions form { display: inline-flex; }
+.account-actions form { display: inline; }
+.link-button { padding: 0; border: 0; background: transparent; color: var(--green); font: inherit; font-weight: 600; cursor: pointer; }
+.link-button:hover { color: var(--green-dark); text-decoration: underline; }
+.role-label { white-space: nowrap; }
+.detail-description { grid-column: 1 / -1; }
 @media print {
   .filter-bar, .page-actions, .form-actions, .pager { display: none !important; }
   .card { box-shadow: none; border: 0; padding: 0; }
@@ -166,3 +224,24 @@ code.temp { font-size: 1.25rem; font-weight: 700; letter-spacing: .05em; backgro
   table.data { font-size: .8rem; }
   table.data th { background: #eee; color: #000; }
 }
+<<<<<<< Updated upstream
+=======
+
+/* ---- Registrar reports: information sheet and summary ---- */
+.sheet h3 { margin-top: 1.5rem; }
+.sheet-head { text-align: center; line-height: 1.4; padding-bottom: 1rem; border-bottom: 2px solid var(--green); }
+.sheet-head small, .sheet-head span { display: block; color: var(--muted); }
+.sheet-head strong { display: block; color: var(--green); }
+.sheet-head h2 { font-family: var(--serif); margin: .75rem 0 0; font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase; }
+.sheet-foot { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
+.signature { text-align: center; min-width: 240px; }
+.sig-line { display: block; border-bottom: 1px solid #000; height: 2.5rem; margin-bottom: .35rem; }
+table.data tr.subtotal td { font-weight: 600; background: #f6f8f6; }
+@media print {
+  .sheet { max-width: none; }
+  .sheet-foot .muted { font-size: .75rem; }
+  .card { break-inside: avoid; }
+  .report-sheet { max-width: none; box-shadow: none; border: 0; padding: 0; }
+  .report-sheet table { font-size: .72rem; }
+}
+>>>>>>> Stashed changes

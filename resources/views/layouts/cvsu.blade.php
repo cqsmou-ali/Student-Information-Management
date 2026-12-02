@@ -17,14 +17,26 @@
     </div>
     <ul>
       <li><a href="{{ route('dashboard') }}" class="{{ request()->routeIs('*.dashboard') ? 'active' : '' }}">@include('partials.icon', ['name' => 'dash'])Dashboard</a></li>
+      @if (auth()->user()->role === 'admin')
+        <li><a href="{{ route('admin.students.index') }}" class="{{ request()->routeIs('admin.students.*') ? 'active' : '' }}">@include('partials.icon', ['name' => 'users'])Student Accounts</a></li>
+        <li><a href="{{ route('admin.academics.index') }}" class="{{ request()->routeIs('admin.academics.*', 'admin.courses.*', 'admin.sections.*', 'admin.year-levels.*') ? 'active' : '' }}">@include('partials.icon', ['name' => 'book'])Courses &amp; Sections</a></li>
+        <li><a href="{{ route('admin.reports') }}" class="{{ request()->routeIs('admin.reports*') ? 'active' : '' }}">@include('partials.icon', ['name' => 'file'])Reports</a></li>
+        <li><a href="{{ route('admin.user-roles.index') }}" class="{{ request()->routeIs('admin.user-roles.*') ? 'active' : '' }}">@include('partials.icon', ['name' => 'users'])User Roles</a></li>
+        <li><a href="{{ route('admin.activity-logs.index') }}" class="{{ request()->routeIs('admin.activity-logs.*') ? 'active' : '' }}">@include('partials.icon', ['name' => 'file'])Activity Logs</a></li>
+      @endif
       @if (auth()->user()->role === 'staff')
         <li><a href="{{ route('staff.students.index') }}" class="{{ request()->routeIs('staff.students.index', 'staff.students.show', 'staff.students.edit', 'staff.students.enrollment.*') ? 'active' : '' }}">@include('partials.icon', ['name' => 'users'])Students</a></li>
         <li><a href="{{ route('staff.students.create') }}" class="{{ request()->routeIs('staff.students.create') ? 'active' : '' }}">@include('partials.icon', ['name' => 'plus'])Register student</a></li>
+<<<<<<< Updated upstream
         <li><a href="{{ route('staff.reports') }}" class="{{ request()->routeIs('staff.reports') ? 'active' : '' }}">@include('partials.icon', ['name' => 'file'])Reports</a></li>
         <li><a href="{{ route('staff.academics') }}" class="{{ request()->routeIs('staff.academics') ? 'active' : '' }}">@include('partials.icon', ['name' => 'book'])Courses &amp; sections</a></li>
+=======
+        <li><a href="{{ route('staff.reports') }}" class="{{ request()->routeIs('staff.reports', 'staff.reports.*', 'staff.students.print') ? 'active' : '' }}">@include('partials.icon', ['name' => 'file'])Reports</a></li>
+        <li><a href="{{ route('staff.academics') }}" class="{{ request()->routeIs('staff.academics') ? 'active' : '' }}">@include('partials.icon', ['name' => 'book'])Courses &amp; Sections</a></li>
+>>>>>>> Stashed changes
       @endif
-      <li><a href="{{ route('profile') }}" class="{{ request()->routeIs('profile') ? 'active' : '' }}">@include('partials.icon', ['name' => 'user'])My profile</a></li>
-      <li><a href="{{ route('password.change') }}" class="{{ request()->routeIs('password.change') ? 'active' : '' }}">@include('partials.icon', ['name' => 'lock'])Change password</a></li>
+      <li><a href="{{ route('profile') }}" class="{{ request()->routeIs('profile') ? 'active' : '' }}">@include('partials.icon', ['name' => 'user'])My Profile</a></li>
+      <li><a href="{{ route('password.change') }}" class="{{ request()->routeIs('password.change') ? 'active' : '' }}">@include('partials.icon', ['name' => 'lock'])Change Password</a></li>
     </ul>
     <div class="side-foot">Don Severino de las Alas Campus<br>Indang, Cavite</div>
   </nav>
