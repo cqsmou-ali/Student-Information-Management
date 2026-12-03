@@ -10,7 +10,7 @@
     <div><dt>Role</dt><dd><span class="badge">{{ ucfirst($user->role) }}</span></dd></div>
     <div><dt>Last login</dt><dd>{{ $user->last_login?->format('F j, Y g:i A') ?? '—' }}</dd></div>
   </dl>
-  <p><a href="{{ route('password.change') }}">Change password</a></p>
+    <p><a href="{{ route('password.change') }}" class="btn btn-light">@include('partials.icon', ['name' => 'lock'])Change password</a></p>
 </div>
 @if ($user->role === 'staff')
 <div class="card wide">
