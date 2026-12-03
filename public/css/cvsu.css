@@ -182,3 +182,28 @@ table.data tr.subtotal td { font-weight: 600; background: #f6f8f6; }
   .sheet-foot .muted { font-size: .75rem; }
   .card { break-inside: avoid; }
 }
+
+/* ---- Administrator dashboard ---- */
+.page-eyebrow { margin: 0 0 .25rem; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.section-heading h2 { font-size: 1.3rem; margin: 0; }
+.section-heading p { margin: .25rem 0 0; font-size: .88rem; }
+.admin-stat-grid { gap: 1rem; }
+.admin-stat { flex: 1 1 210px; padding: 1.4rem; }
+.admin-stat .big.num { margin-top: .35rem; }
+.admin-stat p { margin: .25rem 0 0; font-size: .85rem; }
+.admin-dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 1.5rem; align-items: start; }
+.admin-dashboard-columns > .card { min-width: 0; }
+.activity-list { list-style: none; margin: 0; padding: 0; }
+.activity-list li { padding: .9rem 0; border-top: 1px solid var(--line); }
+.activity-list li:first-child { border-top: 0; padding-top: 0; }
+.activity-topline { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.activity-topline time { color: var(--muted); font-size: .78rem; }
+.activity-list p { margin: .3rem 0; font-size: .9rem; overflow-wrap: anywhere; }
+.activity-list small { font-size: .78rem; }
+@media (max-width: 1050px) { .admin-dashboard-columns { grid-template-columns: 1fr; } }
+
+/* ---- Administrator student management ---- */
+.btn-danger { border-color: var(--danger); background: var(--danger); color: #fff; }
+.btn-danger:hover { border-color: #8f1d14; background: #8f1d14; color: #fff; }
+.admin-student-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }

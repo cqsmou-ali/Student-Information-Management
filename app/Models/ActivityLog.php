@@ -15,7 +15,7 @@ class ActivityLog extends Model
 
     protected function casts(): array
     {
-        return ['field_changes' => 'array'];
+        return ['field_changes' => 'array', 'created_at' => 'datetime'];
     }
 
     /**
@@ -26,6 +26,12 @@ class ActivityLog extends Model
     {
         static::updating(fn () => false);
         static::deleting(fn () => false);
+    }
+
+    /** The account that performed this action, when the account still exists. */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     /** The record this entry is about (for example a Student). */

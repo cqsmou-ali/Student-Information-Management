@@ -16,7 +16,15 @@
       <div><strong>CEIT SIS</strong><span>Cavite State University</span></div>
     </div>
     <ul>
-      <li><a href="{{ route('dashboard') }}" class="{{ request()->routeIs('*.dashboard') ? 'active' : '' }}">@include('partials.icon', ['name' => 'dash'])Dashboard</a></li>
+      @if (auth()->user()->role === 'admin')
+        <li><a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">@include('partials.icon', ['name' => 'dash'])Overview</a></li>
+        <li><a href="{{ route('admin.students.index') }}" class="{{ request()->routeIs('admin.students.*') ? 'active' : '' }}">@include('partials.icon', ['name' => 'users'])Manage students</a></li>
+        <li><a href="{{ route('admin.dashboard') }}#academic-summary">@include('partials.icon', ['name' => 'book'])Academic summary</a></li>
+        <li><a href="{{ route('admin.dashboard') }}#new-students-heading">@include('partials.icon', ['name' => 'users'])Recent students</a></li>
+        <li><a href="{{ route('admin.dashboard') }}#activity-heading">@include('partials.icon', ['name' => 'file'])System activity</a></li>
+      @else
+        <li><a href="{{ route('dashboard') }}" class="{{ request()->routeIs('*.dashboard') ? 'active' : '' }}">@include('partials.icon', ['name' => 'dash'])Dashboard</a></li>
+      @endif
       @if (auth()->user()->role === 'staff')
         <li><a href="{{ route('staff.students.index') }}" class="{{ request()->routeIs('staff.students.index', 'staff.students.show', 'staff.students.edit', 'staff.students.enrollment.*') ? 'active' : '' }}">@include('partials.icon', ['name' => 'users'])Students</a></li>
         <li><a href="{{ route('staff.students.create') }}" class="{{ request()->routeIs('staff.students.create') ? 'active' : '' }}">@include('partials.icon', ['name' => 'plus'])Register student</a></li>

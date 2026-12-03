@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\Staff\AcademicController;
 use App\Http\Controllers\Staff\ReportController;
 use App\Http\Controllers\Staff\StudentController;
@@ -15,6 +17,11 @@ Route::middleware(['auth', 'account.active', 'password.changed'])->group(functio
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'show'])->name('dashboard');
+
+        // Administrator student management includes archiving (soft delete); registrar routes remain separate.
+        Route::resource('students', AdminStudentController::class);
+        Route::get('students/{student}/enrollment', [AdminStudentController::class, 'editEnrollment'])->name('students.enrollment.edit');
+        Route::put('students/{student}/enrollment', [AdminStudentController::class, 'updateEnrollment'])->name('students.enrollment.update');
     });
 
     Route::middleware('role:staff')->prefix('staff')->name('staff.')->group(function () {
