@@ -46,6 +46,9 @@ class Student extends Model
                 $query->where($key, (int) $f[$key]);
             }
         }
+        if (! empty($f['section']) && is_string($f['section']) && preg_match('/^[A-Za-z0-9]{1,10}$/', $f['section'])) {
+            $query->whereHas('section', fn ($s) => $s->withLetter($f['section'])); // A = 1-A, 2-A, ...
+        }
         if (! empty($f['status']) && in_array($f['status'], self::STATUSES, true)) {
             $query->where('enrollment_status', $f['status']);
         }

@@ -10,6 +10,31 @@ use Illuminate\Validation\Validator;
 /** Shared by the register and enrollment forms: course / year level / section / status rules. */
 trait ChecksEnrollment
 {
+    /** True when a section name was chosen that the chosen course and year level do not have. */
+    private bool $sectionNotFound = false;
+
+    /**
+     * The forms only ask for the section letter (A, B, ...). The course and year level are chosen
+     * separately, so the letter is turned into that course and year level's section here (BSIT + 3rd Year + A = 3-A).
+     */
+    protected function prepareForValidation(): void
+    {
+        if (! $this->has('section')) {
+            return; // no section name sent: section_id (if any) is used as before
+        }
+        $name = trim((string) $this->input('section'));
+        if ($name === '') {
+            $this->merge(['section_id' => null]);
+            return;
+        }
+        $id = preg_match('/^[A-Za-z0-9]{1,10}$/', $name) !== 1 ? null : Section::withLetter($name)
+            ->where('course_id', (int) $this->input('course_id'))
+            ->where('year_level_id', (int) $this->input('year_level_id'))
+            ->orderBy('id')->value('id');
+        $this->sectionNotFound = $id === null;
+        $this->merge(['section_id' => $id]);
+    }
+
     protected function enrollmentRules(): array
     {
         return [
@@ -25,6 +50,10 @@ trait ChecksEnrollment
     protected function checkSection(Validator $validator): void
     {
         $errors = $validator->errors();
+        if ($this->sectionNotFound && ! $errors->hasAny(['course_id', 'year_level_id'])) {
+            $errors->add('section', 'The chosen course and year level have no section ' . trim((string) $this->input('section')) . '.');
+            return;
+        }
         if ($errors->hasAny(['course_id', 'year_level_id', 'section_id']) || ! $this->filled('section_id')) {
             return; // only check once the three values are individually valid
         }
