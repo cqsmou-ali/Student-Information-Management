@@ -11,4 +11,6 @@ class YearLevel extends Model
     protected $table = 'year_levels';
 
     protected $guarded = ['id'];
+
+    public function sections() { return $this->hasMany(Section::class); }
 }

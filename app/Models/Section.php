@@ -11,4 +11,10 @@ class Section extends Model
     protected $table = 'sections';
 
     protected $guarded = ['id'];
+
+    protected function casts(): array { return ['is_active' => 'boolean']; }
+
+    public function course() { return $this->belongsTo(Course::class); }
+    public function yearLevel() { return $this->belongsTo(YearLevel::class); }
+    public function students() { return $this->hasMany(Student::class); }
 }
