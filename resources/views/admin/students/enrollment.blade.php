@@ -11,7 +11,7 @@
   @include('admin.students._stale')
   <div class="card wide">
     <h3>Enrollment information</h3>
-    @include('staff.students._enrollment')
+    @include('admin.students._enrollment')
   </div>
   <div class="form-actions">
     <button type="submit" class="btn">Save enrollment</button>

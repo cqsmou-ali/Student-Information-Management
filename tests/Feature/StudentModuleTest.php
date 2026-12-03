@@ -134,13 +134,15 @@ class StudentModuleTest extends TestCase
             ->assertHeader('Cache-Control', 'max-age=0, must-revalidate, no-cache, no-store, private');
     }
 
-    public function test_student_login_branding_uses_the_supplied_logo_without_changing_shared_login(): void
+    public function test_student_staff_and_admin_login_use_the_shared_cvsu_branding(): void
     {
         $this->get('/student/login')->assertOk()->assertSee('Cavite State University')
             ->assertSee('Student Information System')->assertSee('cvsu-logo.png')
             ->assertDontSee('Republic of the Philippines')->assertDontSee('College of Engineering and Information Technology');
-        $this->get('/login')->assertOk()->assertSee('Republic of the Philippines')
-            ->assertSee('College of Engineering and Information Technology')->assertDontSee('cvsu-logo.png');
+        $this->get('/login')->assertOk()->assertSee('Cavite State University')
+            ->assertSee('Student Information System')->assertSee('cvsu-logo.png')
+            ->assertSee('Access your records, schedules and grades in one secure place.')
+            ->assertDontSee('CvSU CEIT SIS')->assertSee('Log in | CvSU SIS');
     }
 
     public function test_student_logout_invalidates_session_and_switching_accounts_shows_fresh_data(): void

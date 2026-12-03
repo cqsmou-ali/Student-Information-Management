@@ -1,9 +1,10 @@
-
 <?php
 
 namespace App\Models;
 
 use DateTimeInterface;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Throwable;
@@ -18,6 +19,7 @@ class ActivityLog extends Model
         'action',
         'details',
         'ip_address',
+        'created_at',
         'subject_type',
         'subject_id',
         'field_changes',
@@ -27,8 +29,17 @@ class ActivityLog extends Model
     {
         return [
             'field_changes' => 'array',
-            'created_at' => 'datetime',
         ];
+    }
+
+    /** Database activity timestamps are stored as UTC and rendered in the configured app timezone. */
+    protected function createdAt(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $value === null
+                ? null
+                : Carbon::parse($value, 'UTC')->setTimezone(config('app.timezone')),
+        );
     }
 
     /**
@@ -82,6 +93,7 @@ class ActivityLog extends Model
                 'subject_type'  => $subject?->getMorphClass(),
                 'subject_id'    => $subject?->getKey(),
                 'field_changes' => $changes ?: null,
+                'created_at'    => now('UTC')->format('Y-m-d H:i:s'),
             ]);
         } catch (Throwable $e) {
             report($e);

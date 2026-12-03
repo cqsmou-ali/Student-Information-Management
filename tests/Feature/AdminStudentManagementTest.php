@@ -57,10 +57,13 @@ class AdminStudentManagementTest extends TestCase
         $student = Student::firstOrFail();
 
         $this->actingAs($this->admin)->get('/admin/students')->assertOk()->assertSee('Manage students');
-        $this->actingAs($this->admin)->get('/admin/students/create')->assertOk()->assertSee('Add student');
+        $this->actingAs($this->admin)->get('/admin/students/create')->assertOk()->assertSee('Add student')
+            ->assertSee('data-dependent-sections')->assertSee('Select a course and year level first');
         $this->actingAs($this->admin)->get("/admin/students/{$student->id}")->assertOk()->assertSee($student->student_number);
         $this->actingAs($this->admin)->get("/admin/students/{$student->id}/edit")->assertOk()->assertSee('Reason for change');
-        $this->actingAs($this->admin)->get("/admin/students/{$student->id}/enrollment")->assertOk()->assertSee('Enrollment information');
+        $this->actingAs($this->admin)->get("/admin/students/{$student->id}/enrollment")->assertOk()
+            ->assertSee('Enrollment information')->assertSee('data-dependent-sections')
+            ->assertSee('value="'.$student->section_id.'" selected', false);
     }
 
     public function test_only_admin_can_open_and_change_admin_student_records(): void
@@ -100,7 +103,7 @@ class AdminStudentManagementTest extends TestCase
         $this->actingAs($this->admin)->get("/admin/students/{$student->id}")
             ->assertOk()
             ->assertSee($temporary)
-            ->assertHeader('Cache-Control', 'no-store, private');
+            ->assertHeader('Cache-Control', 'max-age=0, must-revalidate, no-cache, no-store, private');
     }
 
     public function test_admin_can_update_student_profile_and_login_email(): void

@@ -92,7 +92,7 @@ class StaffModuleTest extends TestCase
         $this->assertMatchesRegularExpression('/^Cv[a-z0-9]{5}\d{4}$/', $temp);
         $this->assertStringNotContainsString($temp, $sealed);
         $page = $this->actingAs($this->staff)->get("/staff/students/{$student->id}");
-        $page->assertSee($temp)->assertHeader('Cache-Control', 'no-store, private');
+        $page->assertSee($temp)->assertHeader('Cache-Control', 'max-age=0, must-revalidate, no-cache, no-store, private');
         $this->actingAs($this->staff)->get("/staff/students/{$student->id}")->assertDontSee($temp); // shown only once
 
         $user = $student->user;

@@ -100,7 +100,7 @@
           <li>
             <div class="activity-topline">
               <strong>{{ str($activity->action)->replace('_', ' ')->title() }}</strong>
-              <time datetime="{{ $activity->created_at->toIso8601String() }}">{{ $activity->created_at->format('M j, Y g:i A') }}</time>
+              <time datetime="{{ $activity->created_at->toIso8601String() }}">{{ $activity->created_at->format('M j, Y g:i:s A \\P\\H\\T') }}</time>
             </div>
             <p>{{ $activity->details ?: 'No additional details.' }}</p>
             <small class="muted">{{ $activity->user?->username ?? 'Deleted / unavailable account' }}{{ $activity->role ? ' · ' . ucfirst($activity->role) : '' }}</small>

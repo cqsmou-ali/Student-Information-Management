@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Section extends Model
@@ -13,45 +12,55 @@ class Section extends Model
 
     protected $guarded = ['id'];
 
-<<<<<<< HEAD
-    /**
-     * Shown everywhere as the letter only ("3-A" is shown as "A"): the year level is already shown next to it.
-     * The database keeps "3-A"; queries on section_name still use the stored value.
-     */
-    protected function sectionName(): Attribute
+    protected function casts(): array
     {
-        return Attribute::get(fn (?string $value) => static::letterOf($value));
+        return ['is_active' => 'boolean'];
     }
 
-    /** "3-A" -> "A". The number is the year level, which has its own dropdown, so the forms only ask for the letter. */
+    /** Convert a stored label such as "3-A" to the letter used in section selectors. */
     public static function letterOf(?string $name): ?string
     {
         if ($name === null || $name === '') {
             return null;
         }
+
         $dash = strrpos($name, '-');
 
         return $dash === false ? $name : substr($name, $dash + 1);
     }
 
-    /** Every section letter once, for the dropdowns: A, B, ... */
+    /** Every section letter once, for selectors where course and year level are selected separately. */
     public static function letters()
     {
-        return static::pluck('section_name')->map(fn ($n) => static::letterOf($n))->filter()->unique()->sort()->values()
-            ->mapWithKeys(fn ($l) => [$l => $l]);
+        return static::pluck('section_name')
+            ->map(fn ($name) => static::letterOf($name))
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values()
+            ->mapWithKeys(fn ($letter) => [$letter => $letter]);
     }
 
-    /** Sections whose letter is $letter (1-A, 2-A, ... for "A"). */
+    /** Match sections whose stored label ends in the requested section letter. */
     public function scopeWithLetter($query, string $letter)
     {
-        return $query->where(fn ($q) => $q->where('section_name', $letter)->orWhere('section_name', 'like', '%-' . $letter));
+        return $query->where(fn ($query) => $query
+            ->where('section_name', $letter)
+            ->orWhere('section_name', 'like', '%-'.$letter));
+    }
+
+    public function course()
+    {
+        return $this->belongsTo(Course::class);
+    }
+
+    public function yearLevel()
+    {
+        return $this->belongsTo(YearLevel::class);
+    }
+
+    public function students()
+    {
+        return $this->hasMany(Student::class);
     }
 }
-=======
-    protected function casts(): array { return ['is_active' => 'boolean']; }
-
-    public function course() { return $this->belongsTo(Course::class); }
-    public function yearLevel() { return $this->belongsTo(YearLevel::class); }
-    public function students() { return $this->hasMany(Student::class); }
-}
->>>>>>> origin/admin

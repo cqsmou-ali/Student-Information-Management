@@ -114,6 +114,7 @@ class PasswordResetTest extends TestCase
     public function test_dashboards_render_in_new_layout(): void
     {
         $this->post('/login', ['username' => 'admin', 'password' => 'Admin@12345']);
-        $this->get('/admin')->assertOk()->assertSee('Administrator dashboard')->assertSee('CEIT SIS');
+        $this->get('/admin')->assertOk()->assertSee('Administrator dashboard')->assertSee('Student Information System')
+            ->assertSee('cvsu-logo.png')->assertSee('Cavite State University');
     }
 }

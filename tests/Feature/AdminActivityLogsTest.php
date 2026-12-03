@@ -5,8 +5,10 @@ namespace Tests\Feature;
 use App\Models\ActivityLog;
 use App\Models\Student;
 use App\Models\User;
+use Carbon\Carbon;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class AdminActivityLogsTest extends TestCase
@@ -63,6 +65,38 @@ class AdminActivityLogsTest extends TestCase
         $response->assertOk()->assertSee('Staff / Registrar')->assertSee('Student #'.$student->id)
             ->assertSee('Previous value')->assertSee('old@example.edu')->assertSee('[redacted]')
             ->assertDontSee('do-not-show')->assertDontSee('also-secret')->assertDontSee('old-hash')->assertDontSee('new-token');
+    }
+
+    public function test_new_activity_timestamps_are_stored_utc_and_displayed_in_philippine_time(): void
+    {
+        $before = now('UTC');
+        ActivityLog::record('report_generated', 'New Philippine time activity', $this->staff->id, 'staff');
+        $created = ActivityLog::where('details', 'New Philippine time activity')->latest('id')->firstOrFail();
+        $rawUtc = DB::table('activity_logs')->where('id', $created->id)->value('created_at');
+        $this->assertLessThanOrEqual(2, Carbon::parse($rawUtc, 'UTC')->diffInSeconds($before));
+
+        // A UTC timestamp just before midnight must appear on the next Philippine calendar day.
+        $log = ActivityLog::forceCreate([
+            'user_id' => $this->staff->id,
+            'role' => 'staff',
+            'action' => 'report_generated',
+            'details' => 'Near Philippine midnight',
+            'created_at' => '2026-12-03 16:05:09',
+        ]);
+        $this->assertSame('Asia/Manila', config('app.timezone'));
+        $this->assertSame('+00:00', config('database.connections.mysql.timezone'));
+        $this->assertSame('2026-12-04 00:05:09', $log->created_at->format('Y-m-d H:i:s'));
+        $this->assertSame('Asia/Manila', $log->created_at->timezoneName);
+
+        $activityText = $created->created_at->format('M j, Y g:i:s A \\P\\H\\T');
+        $this->actingAs($this->admin)->get('/admin')->assertOk()
+            ->assertSee('New Philippine time activity')->assertSee($activityText);
+        $this->get('/admin/activity-logs')->assertOk()->assertSee($activityText)->assertSee('New Philippine time activity');
+        $this->get('/admin/activity-logs/'.$created->id)->assertOk()->assertSee($activityText);
+        $nearMidnightText = $log->created_at->format('M j, Y g:i:s A \\P\\H\\T');
+        $this->get('/admin/activity-logs?date_from=2026-12-04&date_to=2026-12-04')
+            ->assertOk()->assertSee($nearMidnightText)->assertSee('Near Philippine midnight');
+        $this->get('/admin/activity-logs/'.$log->id)->assertOk()->assertSee($nearMidnightText);
     }
 
     public function test_activity_list_paginates_and_has_a_clear_empty_state(): void

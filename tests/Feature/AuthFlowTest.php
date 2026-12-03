@@ -20,7 +20,29 @@ class AuthFlowTest extends TestCase
     public function test_admin_can_log_in_and_open_admin_dashboard(): void
     {
         $this->post('/login', ['username' => 'admin', 'password' => 'Admin@12345'])->assertRedirect('/dashboard');
-        $this->get('/admin')->assertOk();
+        $dashboard = $this->get('/admin')->assertOk();
+        $this->assertStringContainsString('no-store', $dashboard->headers->get('Cache-Control'));
+        $this->get('/staff')->assertForbidden();
+        $sessionId = session()->getId();
+        $csrfToken = session()->token();
+        $logout = $this->post('/logout')->assertRedirect('/login');
+        $this->assertStringContainsString('no-store', $logout->headers->get('Cache-Control'));
+        $this->assertNotSame($sessionId, session()->getId());
+        $this->assertNotSame($csrfToken, session()->token());
+        $this->assertGuest();
+        $this->get('/admin')->assertRedirect('/login');
+    }
+
+    public function test_staff_login_keeps_staff_access_and_logout_protection(): void
+    {
+        $this->post('/login', ['username' => 'registrar1', 'password' => 'Staff@12345'])->assertRedirect('/dashboard');
+        $dashboard = $this->get('/staff/students')->assertOk();
+        $this->assertStringContainsString('no-store', $dashboard->headers->get('Cache-Control'));
+        $this->get('/admin')->assertForbidden();
+        $logout = $this->post('/logout')->assertRedirect('/login');
+        $this->assertStringContainsString('no-store', $logout->headers->get('Cache-Control'));
+        $this->assertGuest();
+        $this->get('/staff/students')->assertRedirect('/login');
     }
 
     public function test_wrong_password_fails_with_generic_message(): void

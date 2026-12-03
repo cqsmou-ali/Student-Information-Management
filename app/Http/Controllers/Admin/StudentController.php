@@ -26,22 +26,8 @@ class StudentController extends Controller
 {
     public function index(Request $request): View
     {
-        $request->validate([
-            'q' => ['nullable', 'string', 'max:100'],
-            'course_id' => ['nullable', 'integer', 'exists:courses,id'],
-            'year_level_id' => ['nullable', 'integer', 'exists:year_levels,id'],
-            'section_id' => ['nullable', 'integer', 'exists:sections,id'],
-            'status' => ['nullable', 'string', 'in:'.implode(',', Student::STATUSES)],
-        ]);
-
-        $filters = $request->only(['q', 'course_id', 'year_level_id', 'section_id', 'status']);
-        $students = Student::visible()
-            ->with(['course', 'yearLevel', 'section', 'user'])
-            ->filter($filters)
-            ->orderBy('last_name')
-            ->orderBy('first_name')
-            ->paginate(15)
-            ->withQueryString();
+        $filters = $this->studentFilters($request);
+        $students = $this->studentRecords($filters)->paginate(15)->withQueryString();
 
         return view('admin.students.index', ['students' => $students, 'filters' => $filters] + $this->lookups());
     }
@@ -205,7 +191,47 @@ class StudentController extends Controller
             'courses' => $courses,
             'years' => $years,
             'sections' => $sections,
+            'sectionOptions' => Section::orderBy('section_name')->get()->map(fn (Section $section) => [
+                'id' => (string) $section->id,
+                'course_id' => (string) $section->course_id,
+                'year_level_id' => (string) $section->year_level_id,
+                'label' => $section->section_name,
+            ])->values(),
+            'sectionNames' => Section::letters(),
             'statuses' => array_combine(Student::STATUSES, Student::STATUSES),
         ];
+    }
+
+    private function studentFilters(Request $request): array
+    {
+        $enrollmentStatuses = implode(',', Student::STATUSES);
+        $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'course_id' => ['nullable', 'integer', 'exists:courses,id'],
+            'year_level_id' => ['nullable', 'integer', 'exists:year_levels,id'],
+            'section_id' => ['nullable', 'integer', 'exists:sections,id'],
+            'status' => ['nullable', 'string', 'in:active,inactive,'.$enrollmentStatuses],
+            'enrollment_status' => ['nullable', 'string', 'in:'.$enrollmentStatuses],
+        ]);
+
+        return $request->only(['q', 'course_id', 'year_level_id', 'section_id', 'status', 'enrollment_status']);
+    }
+
+    private function studentRecords(array $filters)
+    {
+        $legacyEnrollmentStatus = in_array($filters['status'] ?? null, Student::STATUSES, true)
+            ? $filters['status']
+            : null;
+        $filterStatus = $filters['enrollment_status'] ?? $legacyEnrollmentStatus;
+
+        return Student::visible()
+            ->with(['course', 'yearLevel', 'section', 'user'])
+            ->filter(array_merge($filters, ['status' => $filterStatus]))
+            ->when(in_array($filters['status'] ?? null, ['active', 'inactive'], true), fn ($query) => $query->whereHas(
+                'user',
+                fn ($user) => $user->where('role', 'student')->where('is_active', $filters['status'] === 'active'),
+            ))
+            ->orderBy('last_name')
+            ->orderBy('first_name');
     }
 }

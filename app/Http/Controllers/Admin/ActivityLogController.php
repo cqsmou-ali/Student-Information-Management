@@ -9,6 +9,7 @@ use App\Models\Student;
 use App\Models\User;
 use App\Models\YearLevel;
 use App\Models\Course;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -54,8 +55,14 @@ class ActivityLogController extends Controller
         }
         if (! empty($filters['role'])) $query->where('role', $filters['role']);
         if (! empty($filters['action'])) $query->where('action', $filters['action']);
-        if (! empty($filters['date_from'])) $query->whereDate('created_at', '>=', $filters['date_from']);
-        if (! empty($filters['date_to'])) $query->whereDate('created_at', '<=', $filters['date_to']);
+        if (! empty($filters['date_from'])) {
+            $start = Carbon::parse($filters['date_from'], config('app.timezone'))->startOfDay()->utc();
+            $query->where('created_at', '>=', $start->format('Y-m-d H:i:s'));
+        }
+        if (! empty($filters['date_to'])) {
+            $end = Carbon::parse($filters['date_to'], config('app.timezone'))->addDay()->startOfDay()->utc();
+            $query->where('created_at', '<', $end->format('Y-m-d H:i:s'));
+        }
         if (! empty($filters['module'])) $this->filterModule($query, $filters['module']);
 
         $logs = $query->orderByDesc('created_at')->orderByDesc('id')->paginate(25)->withQueryString();

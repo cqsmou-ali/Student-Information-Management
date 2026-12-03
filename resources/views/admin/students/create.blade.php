@@ -8,7 +8,8 @@
 <div class="page-head">
     <div>
         <p class="eyebrow page-eyebrow">Administrator workspace</p>
-        <h1>Create student account</h1>
+        <h1>Add student</h1>
+        <p class="summary-line">Create a student record and login account.</p>
     </div>
 
     <a class="btn btn-light btn-sm"
@@ -61,7 +62,7 @@
     <div class="card wide">
         <h3>Enrollment</h3>
 
-        @include('staff.students._enrollment')
+        @include('admin.students._enrollment')
     </div>
 
     {{-- Form buttons --}}

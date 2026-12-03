@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [SecurityHeaders::class]);
+        $middleware->append(SecurityHeaders::class);
 
         // A signed-in user who opens /login or /forgot-password goes to their dashboard (not back to /login in a loop).
         $middleware->redirectUsersTo('/dashboard');

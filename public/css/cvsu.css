@@ -1,4 +1,4 @@
-/* CvSU CEIT SIS – redesigned theme. No inline styles or external fonts (strict CSP). */
+/* CvSU SIS theme. No inline styles or external fonts (strict CSP). */
 :root {
   --green: #0b5a2e; --green-dark: #073d1e; --green-soft: #e8f3ec;
   --gold: #e8c45a; --gold-soft: #fbf4dc; --gold-ink: #4a3b05;
@@ -183,7 +183,6 @@ table.data tr.subtotal td { font-weight: 600; background: #f6f8f6; }
   .card { break-inside: avoid; }
 }
 
-<<<<<<< HEAD
 /* ---- Student-only branding and private portal behavior ---- */
 .student-logo { display: block; object-fit: contain; flex: none; }
 .sidebar-logo { width: 48px; height: 48px; }
@@ -194,6 +193,9 @@ table.data tr.subtotal td { font-weight: 600; background: #f6f8f6; }
 .student-portal .topbar { position: sticky; top: 0; z-index: 5; }
 .student-portal .tiles { gap: 1.25rem; margin-bottom: 1.5rem; }
 .student-portal .tile { margin-bottom: 0; }
+.staff-portal .topbar { position: sticky; top: 0; z-index: 5; }
+.staff-portal .tiles { gap: 1.25rem; margin-bottom: 1.5rem; }
+.staff-portal .tile { margin-bottom: 0; }
 .student-auth-brand { justify-content: space-between; }
 .student-auth-logo .student-logo { width: 112px; height: 104px; }
 .student-brand-copy h2 { color: var(--gold); font-size: 2rem; margin: 0 0 .6rem; }
@@ -205,7 +207,6 @@ table.data tr.subtotal td { font-weight: 600; background: #f6f8f6; }
   .student-brand-copy h2 { font-size: 1.6rem; }
   .student-brand-copy h1 { font-size: 2.1rem; }
 }
-=======
 /* ---- Administrator dashboard ---- */
 .page-eyebrow { margin: 0 0 .25rem; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
@@ -272,15 +273,17 @@ table.data.student-accounts-table {
 /* User role management table */
 table.data.user-roles-table {
   table-layout: fixed;
-  min-width: 900px;
+  min-width: 1200px;
 }
 
-.user-roles-table .user-roles-col-user { width: 22%; }
-.user-roles-table .user-roles-col-username { width: 15%; }
-.user-roles-table .user-roles-col-email { width: 21%; }
-.user-roles-table .user-roles-col-role { width: 17%; }
-.user-roles-table .user-roles-col-status { width: 14%; }
-.user-roles-table .user-roles-col-action { width: 11%; }
+.user-roles-table .user-roles-col-user { width: 19%; }
+.user-roles-table .user-roles-col-username { width: 13%; }
+.user-roles-table .user-roles-col-email { width: 17%; }
+.user-roles-table .user-roles-col-role { width: 13%; }
+.user-roles-table .user-roles-col-password { width: 10%; }
+.user-roles-table .user-roles-col-password-status { width: 15%; }
+.user-roles-table .user-roles-col-account-status { width: 8%; }
+.user-roles-table .user-roles-col-action { width: 5%; }
 .user-roles-table th,
 .user-roles-table td { padding: .55rem .7rem; vertical-align: middle; }
 .user-roles-table th:nth-child(5),
@@ -292,13 +295,22 @@ table.data.user-roles-table {
 .user-roles-table tbody td:nth-child(2) { overflow-wrap: anywhere; }
 .user-roles-table tbody td:nth-child(4),
 .user-roles-table tbody td:nth-child(5) { white-space: nowrap; }
-.user-roles-table tbody td:nth-child(6) a {
+.user-roles-table tbody td:nth-child(8) a {
   display: inline-block;
   max-width: 100%;
   white-space: normal;
   text-wrap: balance;
   overflow-wrap: normal;
 }
+.password-hash-cell { display: inline-flex; align-items: center; gap: .35rem; }
+.password-hash-value { overflow-wrap: anywhere; word-break: break-all; }
+.password-hash-cell button { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: .25rem; border: 0; border-radius: 6px; background: transparent; color: var(--green); cursor: pointer; }
+.password-hash-cell button:hover { background: var(--green-soft); }
+.password-hash-cell button:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.password-hash-cell button:disabled { opacity: .55; cursor: wait; }
+.password-hash-cell svg { display: block; width: 1.25rem; height: 1.25rem; }
+.password-hash-cell [hidden] { display: none !important; }
+.user-roles-table tbody td:nth-child(5).is-revealed { white-space: normal; }
 .user-roles-table .badge { vertical-align: middle; }
 
 /* Activity log table */
@@ -357,4 +369,3 @@ table.data.activity-logs-table {
 .link-button:hover { color: var(--green-dark); text-decoration: underline; }
 .role-label { white-space: nowrap; }
 .detail-description { grid-column: 1 / -1; }
->>>>>>> origin/admin

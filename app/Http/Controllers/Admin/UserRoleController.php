@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -22,7 +23,18 @@ class UserRoleController extends Controller
             'role' => ['nullable', Rule::in(self::ROLES)],
         ]);
         $term = trim($filters['q'] ?? '');
-        $users = User::with('student')
+        $users = User::query()
+            ->select([
+                'users.id',
+                'users.username',
+                'users.email',
+                'users.role',
+                'users.is_active',
+                'users.must_change_password',
+                'users.full_name',
+            ])
+            ->selectRaw("CASE WHEN users.password_hash IS NOT NULL AND users.password_hash <> ? THEN 1 ELSE 0 END AS has_configured_password", [''])
+            ->with('student')
             ->when($term !== '', fn ($query) => $query->where(function ($where) use ($term) {
                 $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $term) . '%';
                 $where->whereRaw("username LIKE ? ESCAPE '!'", [$like])
@@ -42,11 +54,38 @@ class UserRoleController extends Controller
         return view('admin.user-roles.index', ['users' => $users, 'filters' => $filters, 'roles' => self::ROLES]);
     }
 
-    public function show(User $user): View
+    public function show(int $userId): View
     {
-        $user->load('student.course', 'student.yearLevel', 'student.section');
+        $user = User::query()
+            ->select([
+                'users.id',
+                'users.username',
+                'users.email',
+                'users.role',
+                'users.is_active',
+                'users.must_change_password',
+                'users.full_name',
+                'users.position',
+                'users.office',
+                'users.last_login',
+            ])
+            ->selectRaw("CASE WHEN users.password_hash IS NOT NULL AND users.password_hash <> ? THEN 1 ELSE 0 END AS has_configured_password", [''])
+            ->with('student.course', 'student.yearLevel', 'student.section')
+            ->findOrFail($userId);
 
         return view('admin.user-roles.show', ['managedUser' => $user, 'roles' => self::ROLES]);
+    }
+
+    /** Return one stored password hash only after an explicit, authenticated Admin request. */
+    public function revealPasswordHash(int $userId): JsonResponse
+    {
+        $hash = User::query()->whereKey($userId)->value('password_hash');
+        abort_if(! is_string($hash) || $hash === '', 404);
+
+        return response()->json(['hash' => $hash])
+            ->header('Cache-Control', 'private, no-store, no-cache, max-age=0, must-revalidate')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', '0');
     }
 
     public function update(Request $request, User $user): RedirectResponse
