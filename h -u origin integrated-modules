@@ -1,0 +1,15 @@
+* [33m2680f0d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mintegrated-modules[m[33m, [m[1;31morigin/staff[m[33m)[m Section dropdown: letter only (A, B); course and year level decide the section
+* [33m723c39f[m Fix back button after logout (add no-cache headers)
+*   [33md5c1f21[m Merge branch 'student_module' into staff
+[32m|[m[33m\[m  
+[32m|[m * [33m9333669[m[33m ([m[1;31morigin/student_module[m[33m, [m[1;32mstudent_module[m[33m, [m[1;32mmain[m[33m)[m initial dev of student module
+* [33m|[m [33m7728246[m Registrar: audit log, concurrent edit check, staff profile, reports, hardening, one registrar seeder
+[33m|[m[33m/[m  
+[33m|[m *   [33m3e5787b[m[33m ([m[1;31morigin/admin[m[33m)[m Merge remote-tracking branch 'origin/admin' into admin
+[33m|[m [34m|[m[35m\[m  
+[33m|[m [34m|[m * [33mcc64bd1[m Update admin modules
+[33m|[m * [35m|[m [33mef4feb1[m Admin Page: View - Delete
+[33m|[m[33m/[m [35m/[m  
+* [35m/[m [33m0b6fefb[m[33m ([m[1;31morigin/registrar-features[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Registrar: audit log, concurrent edit check, staff profile, reports, hardening
+[35m|[m[35m/[m  
+* [33mc81ebb0[m[33m ([m[1;31morigin/student[m[33m)[m Initial commit: CvSU CEIT Student Information System

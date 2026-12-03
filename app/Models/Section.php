@@ -13,6 +13,7 @@ class Section extends Model
 
     protected $guarded = ['id'];
 
+<<<<<<< HEAD
     /**
      * Shown everywhere as the letter only ("3-A" is shown as "A"): the year level is already shown next to it.
      * The database keeps "3-A"; queries on section_name still use the stored value.
@@ -46,3 +47,11 @@ class Section extends Model
         return $query->where(fn ($q) => $q->where('section_name', $letter)->orWhere('section_name', 'like', '%-' . $letter));
     }
 }
+=======
+    protected function casts(): array { return ['is_active' => 'boolean']; }
+
+    public function course() { return $this->belongsTo(Course::class); }
+    public function yearLevel() { return $this->belongsTo(YearLevel::class); }
+    public function students() { return $this->hasMany(Student::class); }
+}
+>>>>>>> origin/admin
