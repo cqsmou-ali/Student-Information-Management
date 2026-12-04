@@ -1,4 +1,4 @@
-/* CvSU CEIT SIS – redesigned theme. No inline styles or external fonts (strict CSP). */
+/* CvSU SIS theme. No inline styles or external fonts (strict CSP). */
 :root {
   --green: #0b5a2e; --green-dark: #073d1e; --green-soft: #e8f3ec;
   --gold: #e8c45a; --gold-soft: #fbf4dc; --gold-ink: #4a3b05;
@@ -182,3 +182,190 @@ table.data tr.subtotal td { font-weight: 600; background: #f6f8f6; }
   .sheet-foot .muted { font-size: .75rem; }
   .card { break-inside: avoid; }
 }
+
+/* ---- Student-only branding and private portal behavior ---- */
+.student-logo { display: block; object-fit: contain; flex: none; }
+.sidebar-logo { width: 48px; height: 48px; }
+.student-topbar-title { display: flex; align-items: center; gap: .75rem; }
+.header-logo { width: 54px; height: 50px; }
+.student-topbar-title small { font-size: .78rem; }
+.student-topbar-title strong { font-size: 1rem; }
+.student-portal .topbar { position: sticky; top: 0; z-index: 5; }
+.student-portal .tiles { gap: 1.25rem; margin-bottom: 1.5rem; }
+.student-portal .tile { margin-bottom: 0; }
+.staff-portal .topbar { position: sticky; top: 0; z-index: 5; }
+.staff-portal .tiles { gap: 1.25rem; margin-bottom: 1.5rem; }
+.staff-portal .tile { margin-bottom: 0; }
+.student-auth-brand { justify-content: space-between; }
+.student-auth-logo .student-logo { width: 112px; height: 104px; }
+.student-brand-copy h2 { color: var(--gold); font-size: 2rem; margin: 0 0 .6rem; }
+.student-brand-copy h1 { color: var(--white); font-size: 2.6rem; line-height: 1.12; margin: 0 0 1rem; }
+.student-brand-copy p { margin: 0; max-width: 440px; font-size: 1.1rem; opacity: .92; }
+@media (max-width: 800px) {
+  .student-topbar-title { gap: .5rem; }
+  .header-logo { width: 42px; height: 40px; }
+  .student-brand-copy h2 { font-size: 1.6rem; }
+  .student-brand-copy h1 { font-size: 2.1rem; }
+}
+/* ---- Administrator dashboard ---- */
+.page-eyebrow { margin: 0 0 .25rem; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.section-heading h2 { font-size: 1.3rem; margin: 0; }
+.section-heading p { margin: .25rem 0 0; font-size: .88rem; }
+.admin-stat-grid { gap: 1rem; }
+.admin-stat { flex: 1 1 210px; padding: 1.4rem; }
+.admin-stat .big.num { margin-top: .35rem; }
+.admin-stat p { margin: .25rem 0 0; font-size: .85rem; }
+.admin-dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 1.5rem; align-items: start; }
+.admin-dashboard-columns > .card { min-width: 0; }
+.activity-list { list-style: none; margin: 0; padding: 0; }
+.activity-list li { padding: .9rem 0; border-top: 1px solid var(--line); }
+.activity-list li:first-child { border-top: 0; padding-top: 0; }
+.activity-topline { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.activity-topline time { color: var(--muted); font-size: .78rem; }
+.activity-list p { margin: .3rem 0; font-size: .9rem; overflow-wrap: anywhere; }
+.activity-list small { font-size: .78rem; }
+@media (max-width: 1050px) { .admin-dashboard-columns { grid-template-columns: 1fr; } }
+
+/* ---- Administrator student management ---- */
+.btn-danger { border-color: var(--danger); background: var(--danger); color: #fff; }
+.btn-danger:hover { border-color: #8f1d14; background: #8f1d14; color: #fff; }
+.admin-student-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+
+/* ---- Shared form and responsive table refinements (from origin/admin) ---- */
+.field textarea {
+  width: 100%;
+  padding: .75rem 1rem;
+  border: 1px solid #b9c7bd;
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--white);
+  resize: vertical;
+}
+.field textarea:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--green);
+}
+.card > .table-wrap { max-width: 100%; }
+
+/* Student account table */
+table.data.student-accounts-table {
+  table-layout: fixed;
+  min-width: 900px;
+}
+.student-accounts-table .student-col-name { width: 22%; }
+.student-accounts-table .student-col-number { width: 17%; }
+.student-accounts-table .student-col-email { width: 21%; }
+.student-accounts-table .student-col-course { width: 16%; }
+.student-accounts-table .student-col-status { width: 15%; }
+.student-accounts-table .student-col-actions { width: 9%; }
+.student-accounts-table th,
+.student-accounts-table td { padding: .7rem .8rem; }
+.student-accounts-table th { overflow: visible; }
+.student-accounts-table th:nth-child(2),
+.student-accounts-table th:nth-child(3) { letter-spacing: .02em; }
+.student-accounts-table tbody td:nth-child(1),
+.student-accounts-table tbody td:nth-child(3) { overflow-wrap: anywhere; }
+.student-accounts-table tbody td:nth-child(2),
+.student-accounts-table tbody td:nth-child(4) { white-space: nowrap; }
+
+/* User role management table */
+table.data.user-roles-table {
+  table-layout: fixed;
+  min-width: 1200px;
+}
+
+.user-roles-table .user-roles-col-user { width: 19%; }
+.user-roles-table .user-roles-col-username { width: 13%; }
+.user-roles-table .user-roles-col-email { width: 17%; }
+.user-roles-table .user-roles-col-role { width: 13%; }
+.user-roles-table .user-roles-col-password { width: 10%; }
+.user-roles-table .user-roles-col-password-status { width: 15%; }
+.user-roles-table .user-roles-col-account-status { width: 8%; }
+.user-roles-table .user-roles-col-action { width: 5%; }
+.user-roles-table th,
+.user-roles-table td { padding: .55rem .7rem; vertical-align: middle; }
+.user-roles-table th:nth-child(5),
+.user-roles-table td:nth-child(5) { padding-right: 1rem; }
+.user-roles-table th:nth-child(6),
+.user-roles-table td:nth-child(6) { padding-left: 1rem; }
+.user-roles-table tbody td:nth-child(1),
+.user-roles-table tbody td:nth-child(3) { overflow-wrap: anywhere; }
+.user-roles-table tbody td:nth-child(2) { overflow-wrap: anywhere; }
+.user-roles-table tbody td:nth-child(4),
+.user-roles-table tbody td:nth-child(5) { white-space: nowrap; }
+.user-roles-table tbody td:nth-child(8) a {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.password-hash-cell { display: inline-flex; align-items: center; gap: .35rem; }
+.password-hash-value { overflow-wrap: anywhere; word-break: break-all; }
+.password-hash-cell button { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: .25rem; border: 0; border-radius: 6px; background: transparent; color: var(--green); cursor: pointer; }
+.password-hash-cell button:hover { background: var(--green-soft); }
+.password-hash-cell button:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.password-hash-cell button:disabled { opacity: .55; cursor: wait; }
+.password-hash-cell svg { display: block; width: 1.25rem; height: 1.25rem; }
+.password-hash-cell [hidden] { display: none !important; }
+.user-roles-table tbody td:nth-child(5).is-revealed { white-space: normal; }
+.user-roles-table .badge { vertical-align: middle; }
+
+/* Activity log table */
+table.data.activity-logs-table {
+  table-layout: fixed;
+  min-width: 1120px;
+}
+
+.activity-logs-table .activity-logs-col-date { width: 15%; }
+.activity-logs-table .activity-logs-col-user { width: 13%; }
+.activity-logs-table .activity-logs-col-role { width: 10%; }
+.activity-logs-table .activity-logs-col-activity { width: 13%; }
+.activity-logs-table .activity-logs-col-affected { width: 17%; }
+.activity-logs-table .activity-logs-col-description { width: 27%; }
+.activity-logs-table .activity-logs-col-details { width: 5%; }
+.activity-logs-table th,
+.activity-logs-table td { padding: .65rem .8rem; }
+.activity-logs-table tbody td { vertical-align: middle; }
+.activity-logs-table tbody td:nth-child(1),
+.activity-logs-table tbody td:nth-child(2),
+.activity-logs-table tbody td:nth-child(4),
+.activity-logs-table tbody td:nth-child(5),
+.activity-logs-table tbody td:nth-child(6) { overflow-wrap: anywhere; }
+.activity-logs-table tbody td:nth-child(1) { white-space: nowrap; }
+.activity-logs-table tbody td:nth-child(5) small {
+  display: inline-block;
+  margin-top: .15rem;
+  color: var(--muted);
+  font-size: .78rem;
+}
+.activity-logs-table tbody td:nth-child(7) {
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Report, detail, and action helpers */
+.selected-filters { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+.report-heading { text-align: center; margin-bottom: 1rem; }
+.report-heading h2 { margin-bottom: .2rem; }
+.report-heading p { margin: 0; }
+.grade-summary { margin: .4rem 0 0; padding-left: 1.1rem; min-width: 220px; }
+.grade-summary li { margin: .2rem 0; }
+.account-actions { white-space: nowrap; }
+.account-actions a { margin-right: .65rem; font-weight: 600; }
+.page-actions form { display: inline-flex; }
+.account-actions form { display: inline; }
+.link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.link-button:hover { color: var(--green-dark); text-decoration: underline; }
+.role-label { white-space: nowrap; }
+.detail-description { grid-column: 1 / -1; }

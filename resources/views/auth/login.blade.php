@@ -3,7 +3,7 @@
 @section('content')
 <div class="card login-card">
   <h2>Welcome back</h2>
-  <p class="lead">Log in with your student number or staff username.</p>
+  <p class="lead">{{ ($studentPortal ?? false) ? 'Log in with your student number.' : 'Log in with your student number or staff username.' }}</p>
   @if ($errors->any())
     <div class="alert alert-error" role="alert">{{ $errors->first() }}</div>
   @endif

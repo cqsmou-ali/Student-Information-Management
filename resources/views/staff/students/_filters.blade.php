@@ -7,8 +7,8 @@
     <select id="course_id" name="course_id"><option value="">All</option>@foreach ($courses as $id => $t)<option value="{{ $id }}" @selected((string) ($filters['course_id'] ?? '') === (string) $id)>{{ $t }}</option>@endforeach</select></div>
   <div class="field"><label for="year_level_id">Year level</label>
     <select id="year_level_id" name="year_level_id"><option value="">All</option>@foreach ($years as $id => $t)<option value="{{ $id }}" @selected((string) ($filters['year_level_id'] ?? '') === (string) $id)>{{ $t }}</option>@endforeach</select></div>
-  <div class="field"><label for="section_id">Section</label>
-    <select id="section_id" name="section_id"><option value="">All</option>@foreach ($sections as $id => $t)<option value="{{ $id }}" @selected((string) ($filters['section_id'] ?? '') === (string) $id)>{{ $t }}</option>@endforeach</select></div>
+  <div class="field"><label for="section">Section</label>
+    <select id="section" name="section"><option value="">All</option>@foreach ($sectionNames as $name)<option value="{{ $name }}" @selected(($filters['section'] ?? '') === $name)>{{ $name }}</option>@endforeach</select></div>
   <div class="field"><label for="status">Status</label>
     <select id="status" name="status"><option value="">All</option>@foreach ($statuses as $t)<option value="{{ $t }}" @selected(($filters['status'] ?? '') === $t)>{{ $t }}</option>@endforeach</select></div>
   <button type="submit" class="btn btn-sm">Apply</button>

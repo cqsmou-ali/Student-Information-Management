@@ -1,7 +1,10 @@
 @extends('layouts.cvsu')
 @section('title', 'My profile')
 @section('content')
-<h1>My profile</h1>
+<div class="page-head">
+  <div><h1>My profile</h1></div>
+  <a href="{{ route('password.change') }}" class="btn btn-light btn-sm">@include('partials.icon', ['name' => 'lock'])Change password</a>
+</div>
 <div class="card wide">
   <h3>Account</h3>
   <dl class="details">
@@ -10,7 +13,6 @@
     <div><dt>Role</dt><dd><span class="badge">{{ ucfirst($user->role) }}</span></dd></div>
     <div><dt>Last login</dt><dd>{{ $user->last_login?->format('F j, Y g:i A') ?? '—' }}</dd></div>
   </dl>
-  <p><a href="{{ route('password.change') }}">Change password</a></p>
 </div>
 @if ($user->role === 'staff')
 <div class="card wide">

@@ -19,7 +19,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'account.active'])->group(function () {
-    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-    Route::get('change-password', [PasswordController::class, 'edit'])->name('password.change');
-    Route::put('change-password', [PasswordController::class, 'update'])->name('password.update');
+    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('student.private')->name('logout');
+    Route::get('change-password', [PasswordController::class, 'edit'])->middleware('student.private')->name('password.change');
+    Route::put('change-password', [PasswordController::class, 'update'])->middleware('student.private')->name('password.update');
 });

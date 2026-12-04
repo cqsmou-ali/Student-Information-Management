@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** Student lists and information reports (screen, print, CSV). */
 class ReportController extends Controller
 {
-    private const FILTERS = ['q', 'course_id', 'year_level_id', 'section_id', 'status'];
+    private const FILTERS = ['q', 'course_id', 'year_level_id', 'section_id', 'section', 'status'];
 
     public function index(Request $request): View
     {
@@ -30,8 +30,10 @@ class ReportController extends Controller
         $sections = Section::orderBy('course_id')->orderBy('year_level_id')->orderBy('section_name')->get()
             ->mapWithKeys(fn ($s) => [$s->id => ($courses[$s->course_id] ?? '?') . ' · ' . ($years[$s->year_level_id] ?? '?') . ' · ' . $s->section_name]);
 
+        $sectionNames = Section::letters(); // A, B, ...
+
         return view('staff.reports.index', [
-            'students' => $students, 'filters' => $filters, 'courses' => $courses, 'years' => $years, 'sections' => $sections,
+            'students' => $students, 'filters' => $filters, 'courses' => $courses, 'years' => $years, 'sections' => $sections, 'sectionNames' => $sectionNames,
             'statuses' => array_combine(Student::STATUSES, Student::STATUSES),
             'byStatus' => $students->groupBy('enrollment_status')->map->count(),
         ]);

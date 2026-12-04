@@ -27,7 +27,7 @@ class StudentController extends Controller
     public function index(Request $request): View
     {
         $request->validate(['q' => ['nullable', 'string', 'max:100']]);
-        $filters = $request->only(['q', 'course_id', 'year_level_id', 'section_id', 'status']);
+        $filters = $request->only(['q', 'course_id', 'year_level_id', 'section_id', 'section', 'status']);
 
         $students = Student::visible()->with(['course', 'yearLevel', 'section'])
             ->filter($filters)->orderBy('last_name')->orderBy('first_name')
@@ -142,6 +142,9 @@ class StudentController extends Controller
         $sections = Section::orderBy('course_id')->orderBy('year_level_id')->orderBy('section_name')->get()
             ->mapWithKeys(fn ($s) => [$s->id => ($courses[$s->course_id] ?? '?') . ' · ' . ($years[$s->year_level_id] ?? '?') . ' · ' . $s->section_name]);
 
-        return ['courses' => $courses, 'years' => $years, 'sections' => $sections, 'statuses' => array_combine(Student::STATUSES, Student::STATUSES)];
+        // Section letters only (A, B, ...): the course and year level have their own dropdowns.
+        $sectionNames = Section::letters();
+
+        return ['courses' => $courses, 'years' => $years, 'sections' => $sections, 'sectionNames' => $sectionNames, 'statuses' => array_combine(Student::STATUSES, Student::STATUSES)];
     }
 }
